@@ -1,0 +1,291 @@
+/* ============================================================
+   DESIGN TOKENS
+   Concept: airline/booking-app clarity - deep blue trust,
+   sky-blue highlights, soft gray canvas, crisp white cards.
+   ============================================================ */
+:root {
+  --crms-bg: #f8fafc;
+  --crms-surface: #ffffff;
+  --crms-ink: #0f172a;
+  --crms-muted: #64748b;
+  --crms-line: #e2e8f0;
+
+  --crms-sidebar: #1e3a8a;
+  --crms-sidebar-text: #a9c6f2;
+  --crms-sidebar-text-active: #ffffff;
+
+  --crms-accent: #1e3a8a;
+  --crms-accent-dark: #16296b;
+  --crms-accent-soft: #dbeafe;
+
+  --crms-secondary: #38bdf8;
+  --crms-secondary-soft: #e0f2fe;
+
+  --crms-price: #f59e0b;
+  --crms-price-soft: #fef3c7;
+
+  --crms-teal: #16a34a;
+  --crms-teal-soft: #dcfce7;
+  --crms-amber: #ea580c;
+  --crms-amber-soft: #ffedd5;
+  --crms-red: #dc2626;
+  --crms-red-soft: #fee2e2;
+
+  --crms-display: "Space Grotesk", system-ui, sans-serif;
+  --crms-body: "Inter", system-ui, sans-serif;
+  --crms-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+
+  --bs-border-radius: 0.65rem;
+  --bs-border-radius-sm: 0.5rem;
+  --bs-border-radius-lg: 0.9rem;
+  --bs-border-color: var(--crms-line);
+}
+
+[data-bs-theme="dark"] {
+  --crms-bg: #0b1220;
+  --crms-surface: #131c2e;
+  --crms-ink: #e8edf7;
+  --crms-muted: #93a3b8;
+  --crms-sidebar: #0d1f52;
+}
+
+body {
+  background-color: var(--crms-bg);
+  font-family: var(--crms-body);
+  color: var(--crms-ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--crms-display);
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   RETHEME BOOTSTRAP UTILITIES TO THE NEW PALETTE
+   (accent = amber/orange, success = teal, warning = amber,
+   danger = red - matches the vehicle-status / blacklist badges)
+   ============================================================ */
+.btn-primary {
+  background-color: var(--crms-accent);
+  border-color: var(--crms-accent);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--crms-accent-dark) !important;
+  border-color: var(--crms-accent-dark) !important;
+}
+.btn-outline-primary {
+  color: var(--crms-accent);
+  border-color: var(--crms-accent);
+}
+.btn-outline-primary:hover {
+  background-color: var(--crms-accent);
+  border-color: var(--crms-accent);
+}
+.btn-outline-secondary {
+  border-color: var(--bs-border-color);
+}
+
+.text-primary { color: var(--crms-accent) !important; }
+.border-primary { border-color: var(--crms-accent) !important; }
+.bg-primary, .text-bg-primary { background-color: var(--crms-accent) !important; color: #fff !important; }
+
+.text-success { color: var(--crms-teal) !important; }
+.border-success { border-color: var(--crms-teal) !important; }
+.bg-success, .text-bg-success { background-color: var(--crms-teal) !important; color: #fff !important; }
+
+.text-warning { color: var(--crms-amber) !important; }
+.border-warning { border-color: var(--crms-amber) !important; }
+.bg-warning, .text-bg-warning { background-color: var(--crms-amber) !important; color: #fff !important; }
+
+.text-danger { color: var(--crms-red) !important; }
+.border-danger { border-color: var(--crms-red) !important; }
+.bg-danger, .text-bg-danger { background-color: var(--crms-red) !important; color: #fff !important; }
+
+.text-info { color: var(--crms-secondary) !important; }
+.border-info { border-color: var(--crms-secondary) !important; }
+
+.nav-pills .nav-link.active {
+  background-color: var(--crms-accent) !important;
+}
+
+a { color: var(--crms-secondary); }
+a:hover { color: var(--crms-accent); }
+
+.text-price, .text-accent { color: var(--crms-price) !important; }
+.bg-price-soft { background-color: var(--crms-price-soft) !important; }
+
+/* ============================================================
+   SHELL LAYOUT
+   ============================================================ */
+.crms-shell {
+  min-height: 100vh;
+}
+
+.crms-sidebar {
+  width: 248px;
+  min-height: 100vh;
+  background-color: var(--crms-sidebar);
+  position: sticky;
+  top: 0;
+}
+
+.crms-brand {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1.25rem;
+  font-family: var(--crms-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.crms-brand i {
+  color: var(--crms-accent);
+}
+
+.crms-nav-link {
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  margin: 2px 0.6rem;
+  color: var(--crms-sidebar-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.crms-nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--crms-sidebar-text-active);
+  transform: translateX(2px);
+}
+.crms-nav-link.active {
+  background-color: var(--crms-accent);
+  color: #fff;
+}
+
+.crms-topbar {
+  height: 64px;
+  background-color: var(--crms-surface);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.crms-content {
+  background-color: var(--crms-bg);
+}
+
+/* ============================================================
+   AUTH SCREENS (Login / Register / Forgot Password)
+   ============================================================ */
+.crms-auth-screen {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--crms-sidebar) 0%, #123073 55%, var(--crms-secondary) 100%);
+}
+
+.crms-auth-card {
+  width: 100%;
+  max-width: 420px;
+  border: none;
+  border-radius: 1.1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.crms-auth-card i.bi-car-front-fill,
+.crms-auth-card i.bi-key-fill,
+.crms-auth-card i.bi-person-plus-fill {
+  color: var(--crms-accent);
+}
+
+.crms-auth-card h4 {
+  font-family: var(--crms-display);
+}
+
+/* ============================================================
+   STAT CARDS - the signature element: a top accent bar + a
+   large tabular-number readout, like a dashboard gauge.
+   ============================================================ */
+.crms-stat-card {
+  border: 1px solid var(--bs-border-color) !important;
+  border-radius: var(--bs-border-radius-lg);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.crms-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--crms-accent);
+}
+.crms-stat-card.border-success::before { background: var(--crms-teal); }
+.crms-stat-card.border-warning::before { background: var(--crms-amber); }
+.crms-stat-card.border-danger::before { background: var(--crms-red); }
+.crms-stat-card.border-info::before { background: var(--crms-secondary); }
+.crms-stat-card.border-primary::before { background: var(--crms-accent); }
+
+.crms-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.crms-stat-card .fs-4 {
+  font-family: var(--crms-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.crms-stat-card .text-muted.small {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* remove the old bootstrap left-border look now that we use the top bar */
+.crms-stat-card.border-start {
+  border-left: 1px solid var(--bs-border-color) !important;
+}
+
+/* ============================================================
+   TABLES & CARDS
+   ============================================================ */
+.card {
+  border-radius: var(--bs-border-radius-lg);
+}
+
+.table thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--crms-muted);
+  border-bottom-width: 1px;
+}
+
+.table tbody tr:hover {
+  background-color: var(--crms-secondary-soft);
+}
+
+.table td, .table th {
+  font-family: var(--crms-body);
+}
+
+.table td:first-child,
+.table th:first-child {
+  font-family: var(--crms-mono);
+}
+
+@media (max-width: 991.98px) {
+  .crms-sidebar {
+    position: fixed;
+    left: -248px;
+    z-index: 1050;
+    transition: left 0.2s ease-in-out;
+  }
+  .crms-sidebar.open {
+    left: 0;
+  }
+}
