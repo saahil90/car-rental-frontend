@@ -42,7 +42,7 @@ export default function Login() {
     } catch (err) {
       setServerError(
         err?.response?.data?.message ||
-          "Could not reach the server. Make sure the API is running on  http://localhost:5250"
+           "Could not connect to the server."
       );
     } finally {
       setLoading(false);
