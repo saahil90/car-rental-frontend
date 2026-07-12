@@ -138,7 +138,7 @@ export default function Register() {
             <div className="mb-4">
               <label className="form-label">Password</label>
               <input
-                type="text"
+                type="password"
                 name="password"
                 className={`form-control ${errors.password ? "is-invalid" : ""}`}
                 value={form.password}
